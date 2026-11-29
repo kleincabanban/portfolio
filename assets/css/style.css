@@ -1,0 +1,1148 @@
+/* =========================================================
+       01. ROOT VARIABLES
+       Main colors used throughout the website
+    ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --navy: #20243e;
+        --blue: #8191a8;
+        --gray: #f0f0f0;
+        --white: #ffffff;
+        --border: #e5e5e5;
+    }
+
+
+    /* =========================================================
+       02. GLOBAL STYLES
+       Default settings for the entire website
+    ========================================================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 75px;
+    }
+
+    body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--navy);
+    line-height: 1.6;
+
+    background-color: #fafbfc;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(32, 36, 62, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            rgba(129, 145, 168, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(129, 145, 168, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        40px 40px,
+        80px 80px,
+        80px 80px;
+
+    background-attachment: fixed;
+
+}
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .container {
+        max-width: 1050px;
+        width: 88%;
+        margin: auto;
+    }
+
+.logo,
+.name,
+.section-title,
+.subheading {
+    font-family: 'Poppins', sans-serif;
+}
+
+.logo {
+    font-weight: 700;
+}
+
+.name {
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.section-title {
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.subheading {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+    
+/* =========================================================
+   03. HEADER & NAVIGATION
+   Transparent header with scroll background effect
+========================================================= */
+/* Default header - transparent */
+header {
+    background: transparent;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Header when scrolling down */
+header.scrolled {
+    background: #ffffff;
+    border-bottom: 1px solid #f2f2f2;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Navigation layout */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 50px;
+}
+
+/* Website logo */
+.logo {
+    font-size: 17px;
+    font-weight: bold;
+	margin-left: 80px;
+}
+
+/* Navigation links container */
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+/* Default navigation links */
+.nav-links a {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: normal;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 5px;
+
+    transition: color 0.3s ease;
+}
+
+/* Hover effect - bold text without underline */
+.nav-links a:hover {
+    color: var(--navy);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Active navigation link */
+.nav-links a.active {
+    color: var(--navy);
+    font-weight: bold;
+    border-bottom-color: var(--navy);
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   HEADER MOBILE HAMBURGER MENU
+========================================================= */
+
+/* Hidden on desktop */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+/* Hamburger lines */
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animated X when open */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+
+    /* =========================================================
+       04. ABOUT SECTION
+       Introduction, name, role, description, and resume button
+    ========================================================= */
+
+    /* About section spacing */
+    #about {
+        padding: 75px 0 70px;
+    }
+
+    /* About content layout */
+    .about-content {
+        max-width: 750px;
+        margin-left: 200px;
+    }
+
+    /* Introduction text */
+    .intro {
+        font-size: 16px;
+        margin-bottom: 5px;
+	font-weight: bold;
+    }
+
+    /* Full name */
+    .name {
+        font-size: clamp(30px, 4vw, 43px);
+        line-height: 1.2;
+        font-weight: 800;
+    }
+
+    /* Student role */
+    .role {
+        font-size: clamp(21px, 3vw, 31px);
+        margin-bottom: 28px;
+    }
+
+    /* About description */
+    .about-description {
+        font-size: 15px;
+        max-width: 1000px;
+        margin-bottom: 15px;
+    }
+
+    /* Download resume button */
+    .resume-btn {
+        display: inline-block;
+        background: var(--navy);
+        color: white;
+        padding: 12px 22px;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Resume button hover effect */
+    .resume-btn:hover {
+        background: #394267;
+    }
+
+
+    /* =========================================================
+       05. SKILLS SECTION
+       Skill labels, rounded boxes, and hover effects
+    ========================================================= */
+
+    /* Shared subheading for Skills, Education, Certification */
+    .subheading {
+        font-size: 19px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    /* Skills section spacing */
+    .skills-section {
+        margin-top: 20px;
+	margin-left: 200px;
+    }
+
+    /* Skills layout */
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Individual skill box */
+    .skill {
+        background: transparent;
+        border: 1px solid #8191a8;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+	
+
+        transition:
+            transform 0.3s ease,
+            background-color 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    /* Skill hover animation */
+    .skill:hover {
+        transform: translateY(-4px);
+        background-color: #e2e8f0;
+        box-shadow: 0 5px 12px rgba(32, 36, 62, 0.08);
+    }
+
+
+    /* =========================================================
+       06. EDUCATION SECTION
+       Education cards, school names, years, and hover effects
+    ========================================================= */
+
+    /* Education section spacing */
+    .education-section {
+        margin-top: 20px;
+        margin-left: 200px;	
+    }
+
+    /* Education cards layout */
+    .education-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        max-width: 750px;
+    }
+
+    /* Individual education card */
+    .education-card {
+    background: transparent;
+    padding: 20px 22px;
+    min-height: 155px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+    /* Education card hover animation */
+    .education-card:hover {
+        transform: translateY(-6px);
+        background-color: #f8fafc;
+        border-color: #d1d9e6;
+        box-shadow: 0 12px 25px rgba(32, 36, 62, 0.12);
+    }
+
+    /* Education title */
+    .education-card h3 {
+        font-size: 16px;
+        line-height: 1.4;
+        margin-bottom: 6px;
+    }
+
+    /* Education details */
+    .education-card p {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    /* School name */
+    .education-card .school {
+        margin-top: 12px;
+    }
+
+
+    /* =========================================================
+       07. CERTIFICATION SECTION
+       Certification badge, description, and bottom divider
+    ========================================================= */
+
+    /* Certification section */
+    .certification-section {
+        margin-top: 30px;
+        margin-left: 200px;
+        padding-bottom: 35px;
+    }
+
+    /* Certification content layout */
+    .certification-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: fit-content;
+    }
+
+    /* Certification image */
+    .certification-container img {
+        width: 160px;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+
+        transition: transform 0.3s ease;
+    }
+
+    /* Certification image hover effect */
+    .certification-container img:hover {
+        transform: scale(1.05);
+    }
+
+
+    /* =========================================================
+       08. PORTFOLIO SECTION
+       Project cards, images, titles, descriptions, and categories
+    ========================================================= */
+
+    /* Portfolio section spacing */
+    #portfolio {
+        padding: 70px 0 90px;
+    }
+
+    /* Main section headings */
+    .section-title {
+        font-size: 38px;
+        margin-bottom: 45px;
+        font-weight: 800;
+	    margin-left: 100px;
+    }
+
+    /* Project layout */
+    .project {
+        display: flex;
+        gap: 25px;
+        align-items: flex-start;
+        padding: 30px 0;
+	    margin-left: 100px;
+
+    }
+
+    /* Project image container */
+    .project-image {
+        width: 260px;
+        height: 175px;
+        flex-shrink: 0;
+        border-radius: 0px;
+        overflow: hidden;
+        background: #e9edf3;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        color: var(--navy);
+        font-size: 25px;
+        font-weight: bold;
+
+        cursor: pointer;
+        transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    /* Project image */
+    .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+         display: block;
+        transition: transform 0.3s ease;
+    }
+
+    /* Project image hover effect */
+    .project-image:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(32, 36, 62, 0.15);
+    }
+
+    /* Slight image zoom on hover */
+    .project-image:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Project information container */
+    .project-details {
+        flex: 1;
+    }
+
+    /* Project title */
+    .project-details h3 {
+        font-size: 25px;
+        margin-bottom: 15px;
+        line-height: 1.3;
+    }
+
+    /* Clickable project title */
+    .project-details h3 a {
+        color: var(--navy);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    /* Project title hover effect */
+    .project-details h3 a:hover {
+        color: #526b9b;
+    }
+
+    /* Keyboard focus for project links */
+    .project-image:focus-visible,
+    .project-details h3 a:focus-visible {
+        outline: 2px solid var(--navy);
+        outline-offset: 4px;
+    }
+
+    /* Project category */
+    .category {
+        color: var(--blue);
+        font-size: 16px;
+    }
+
+    /* Project description */
+    .project-details p {
+        font-size: 15px;
+        max-width: 600px;
+    }
+
+
+    /* =========================================================
+       09. CONTACT SECTION
+       Centered contact heading, description, and form
+    ========================================================= */
+
+    /* Contact section spacing and alignment */
+    #contact {
+        padding: 80px 0 100px;
+	
+    }
+
+    /* Contact heading */
+    #contact .section-title {
+	margin-left: 200px;
+	
+    }
+
+    /* Contact description */
+    .contact-intro {
+        color: #475569;
+        margin: 0 auto 35px;
+        max-width: 600px;
+	margin-left: 200px;
+    }
+
+    /* Contact form container */
+    .contact-container {
+        max-width: 650px;
+        width: 100%;
+        margin: 0 auto;
+	margin-left: 200px;
+    }
+
+    /* Contact form layout */
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+    }
+
+    /* Form labels */
+    .contact-form label {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    /* Form input fields */
+    .contact-form input,
+    .contact-form textarea {
+        padding: 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        font-size: 15px;
+        font-family: Arial, sans-serif;
+        width: 100%;
+    }
+
+    /* Input focus effect */
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+        outline: none;
+        border-color: #172b55;
+    }
+
+    /* Send Message button */
+    .contact-form button {
+        background: var(--navy);
+        color: white;
+        border: none;
+        padding: 15px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+        border-radius: 12px;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Button hover effect */
+    .contact-form button:hover {
+        background: #394267;
+    }
+
+    /* Disabled button while sending email */
+    .contact-form button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* Email success or error message */
+    #formStatus {
+        font-size: 14px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+
+
+/* CONTACT: Profile links and location */
+
+.profile-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 22px;
+    max-width: 900px;
+    margin: -18px auto 30px;
+    margin-left: 200px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.profile-item {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.profile-item svg {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.profile-item svg path {
+    fill: currentColor;
+    transform: none;
+}
+
+.profile-links a {
+    color: #64748b;
+    text-decoration: none;
+}
+
+.profile-links a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+.profile-location {
+    border: none;
+    color: #64748b;
+}
+    
+/* =========================================================
+   11. RESPONSIVE DESIGN
+   Mobile phones and tablets
+========================================================= */
+
+/* TABLET */
+@media (max-width: 992px) {
+
+    .container {
+        width: 90%;
+    }
+
+    /* Remove fixed desktop margins */
+    .logo,
+    .about-content,
+    .skills-section,
+    .education-section,
+    .certification-section,
+    .project,
+    .section-title,
+    #contact .section-title,
+    .contact-intro,
+    .contact-container {
+        margin-left: 0;
+    }
+
+    .about-content {
+        max-width: 100%;
+    }
+
+    .education-grid {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .project {
+        gap: 20px;
+    }
+
+.contact-intro,
+    .profile-links,
+    .contact-container {
+        margin-left: 0;
+    }
+
+}
+
+
+/* MOBILE PHONES */
+@media (max-width: 768px) {
+
+    /* GENERAL LAYOUT */
+
+    html {
+        scroll-padding-top: 65px;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+
+    /* HEADER & NAVIGATION */
+
+    nav {
+        min-height: 60px;
+        position: relative;
+    }
+
+    .logo {
+        font-size: 20px;
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 10px;
+
+        box-shadow: 0 8px 20px rgba(32, 36, 62, 0.08);
+        z-index: 200;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px;
+        font-size: 14px;
+        border-bottom: none;
+        border-radius: 6px;
+    }
+
+    .nav-links a.active {
+        border-bottom: none;
+        background: #f0f2f7;
+    }
+
+
+    /* ABOUT SECTION */
+
+    #about {
+        padding: 55px 0 40px;
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .intro {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .name {
+        font-size: clamp(30px, 8vw, 40px);
+        line-height: 1.15;
+        overflow-wrap: break-word;
+    }
+
+    .role {
+        font-size: 25px;
+        line-height: 1.3;
+        margin-bottom: 30px;
+    }
+
+    .about-description {
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .resume-btn {
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+
+
+    /* SKILLS SECTION */
+
+    .skills-section {
+        margin-top: 35px;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .subheading {
+        font-size: 19px;
+        margin-bottom: 18px;
+    }
+
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .skill {
+        padding: 7px 12px;
+        font-size: 13px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+
+    /* EDUCATION SECTION */
+
+    .education-section {
+        margin-top: 35px;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .education-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .education-card {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 22px;
+        border-radius: 12px;
+    }
+
+    .education-card h3 {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+
+    .education-card p {
+        font-size: 13px;
+    }
+
+
+    /* CERTIFICATION SECTION */
+
+    .certification-section {
+        margin-top: 35px;
+        margin-left: 0;
+        padding-bottom: 30px;
+    }
+
+    .certification-container {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .certification-container img {
+        width: 150px;
+        max-width: 100%;
+        height: auto;
+    }
+
+
+    /* PORTFOLIO SECTION */
+
+    #portfolio {
+        padding: 55px 0 65px;
+    }
+
+    .section-title {
+        font-size: 30px;
+        margin-left: 0;
+        margin-bottom: 25px;
+    }
+
+    .project {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 25px 0;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .project-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        flex-shrink: 1;
+    }
+
+    .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .project-details {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .project-details h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .project-meta {
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .category {
+        font-size: 14px;
+    }
+
+    .project-details p {
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 100%;
+    }
+
+
+    /* CONTACT SECTION */
+
+    #contact {
+        padding: 55px 0 70px;
+    }
+
+    #contact .section-title {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .contact-intro {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 25px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .contact-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .contact-form {
+        width: 100%;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+
+/* CONTACT: Profile links - Mobile */
+
+.profile-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dce3ee;
+}
+
+.profile-item {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 3px;
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.profile-item svg {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    flex-shrink: 0;
+}
+
+.profile-item svg path {
+    fill: currentColor;
+    transform: none;
+}
+
+.profile-location {
+    border: none;
+}
+
+} 
+
+
+/* SMALL MOBILE PHONES */
+@media (max-width: 380px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .name {
+        font-size: 29px;
+    }
+
+    .role {
+        font-size: 23px;
+    }
+
+    .about-description {
+        font-size: 14px;
+    }
+
+    .skill {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .education-card {
+        padding: 18px;
+    }
+}
+
+
+
+    /* =========================================================
+       12. ACCESSIBILITY
+       Reduce animations for users who prefer less motion
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        .nav-links a,
+        .resume-btn,
+        .skill,
+        .education-card,
+        .contact-form button {
+            transition: none;
+        }
+
+        .skill:hover,
+        .education-card:hover {
+            transform: none;
+        }
+    }
+
+
+
